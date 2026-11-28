@@ -6,15 +6,14 @@
 <title>Каримов Амир — менеджер по продажам LADA</title>
 <style>
   :root{
-    /* Новая палитра в стиле современного LADA */
-    --bg: #121212;          /* Глубокий графитовый фон */
-    --bg-soft: #1a1a1a;     /* Фон для карточек */
-    --card: #222222;        
-    --text: #ffffff;
-    --muted: #a0a0a0;       /* Серый текст */
-    --lada-orange: #ED6B21; /* Фирменный оранжевый LADA */
-    --lada-orange-hover: #ff7f3f;
-    --border: rgba(237, 107, 33, 0.2); /* Полупрозрачная оранжевая рамка */
+    /* Светлая палитра */
+    --bg: #f4f6f9;          /* Светло-серый фон */
+    --white: #ffffff;       /* Белый для карточек */
+    --text: #1a1a1a;        /* Темный текст */
+    --muted: #666666;       /* Серый текст */
+    --lada-orange: #ED6B21; /* Фирменный оранжевый */
+    --lada-orange-hover: #d65a15;
+    --border: #e0e0e0;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -27,53 +26,42 @@
   }
   a{color:inherit;text-decoration:none}
 
-  /* Фон с лёгкой сеткой */
-  .bg-grid {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background-image: 
-      linear-gradient(rgba(237, 107, 33, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(237, 107, 33, 0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-    z-index: -1; pointer-events: none;
-  }
-  .blob{position:fixed;border-radius:50%;filter:blur(150px);opacity:.15;z-index:-1;pointer-events:none}
-  .blob1{width:600px;height:600px;background:var(--lada-orange);top:-200px;left:-200px}
-  .blob2{width:500px;height:500px;background:#333;bottom:-100px;right:-100px}
-
   /* Навигация */
   nav{
     position:fixed;top:0;left:0;right:0;z-index:50;
     display:flex;justify-content:space-between;align-items:center;
     padding:1rem 5vw;
-    backdrop-filter:blur(20px);
-    background:rgba(18,18,18,.85);
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
     border-bottom:1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
   }
-  .logo{font-weight:800;font-size:1.15rem;letter-spacing:.5px;display:flex;align-items:center;gap:10px;}
-  .logo span{color:var(--text);}
-  .logo .grad-text{
-    background: linear-gradient(90deg, var(--lada-orange), #fff);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:.5px;display:flex;align-items:center;gap:12px;}
+  .logo img { height: 35px; width: auto; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-text span { font-size: 1rem; font-weight: 700; color: var(--text); }
+  .logo-text small { font-size: 0.75rem; color: var(--lada-orange); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  
   .nav-links{display:flex;gap:1.5rem;font-size:.95rem}
-  .nav-links a{color:var(--muted);transition:color .2s;font-weight:500}
+  .nav-links a{color:var(--muted);transition:color .2s;font-weight:600}
   .nav-links a:hover{color:var(--lada-orange)}
-  @media(max-width:640px){.nav-links{display:none}}
+  @media(max-width:768px){.nav-links{display:none}}
 
   /* Hero (Первый экран) */
   .hero{
     min-height:100vh;display:flex;align-items:center;
     padding:8rem 5vw 4rem;gap:4rem;flex-wrap:wrap;
+    position: relative;
   }
   .hero-text{flex:1;min-width:280px}
   .badge{
     display:inline-block;padding:.4rem 1rem;border-radius:4px;
     font-size:.8rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;
-    background:rgba(237, 107, 33, 0.15);color:var(--lada-orange);
-    border:1px solid rgba(237, 107, 33, 0.4);margin-bottom:1.5rem;
+    background:rgba(237, 107, 33, 0.1);color:var(--lada-orange);
+    border:1px solid rgba(237, 107, 33, 0.3);margin-bottom:1.5rem;
   }
-  .hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.1;margin-bottom:1.2rem;font-weight:900;letter-spacing:-1px;}
-  .hero h1 .grad{background:linear-gradient(90deg,var(--lada-orange),var(--lada-orange-hover));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.1;margin-bottom:1.2rem;font-weight:900;letter-spacing:-1px;color:var(--text);}
+  .hero h1 .grad{color:var(--lada-orange)}
   .hero p{color:var(--muted);font-size:1.15rem;max-width:520px;margin-bottom:2.5rem}
   
   .btns{display:flex;gap:1rem;flex-wrap:wrap}
@@ -81,59 +69,61 @@
     padding:.9rem 2rem;border-radius:4px;font-weight:800;font-size:.95rem;text-transform:uppercase;letter-spacing:1px;
     transition:all .3s;cursor:pointer;
   }
-  .btn-primary{background:var(--lada-orange);color:#fff;border:2px solid var(--lada-orange);}
-  .btn-primary:hover{background:transparent;color:var(--lada-orange);box-shadow:0 0 20px rgba(237, 107, 33, 0.4);}
-  .btn-ghost{border:2px solid var(--border);color:var(--text)}
-  .btn-ghost:hover{background:var(--card);border-color:var(--lada-orange);}
+  .btn-primary{background:var(--lada-orange);color:#fff;border:2px solid var(--lada-orange); box-shadow: 0 4px 15px rgba(237, 107, 33, 0.3);}
+  .btn-primary:hover{background:var(--lada-orange-hover);border-color:var(--lada-orange-hover);transform:translateY(-2px);}
+  .btn-ghost{border:2px solid var(--border);color:var(--text); background: #fff;}
+  .btn-ghost:hover{background:var(--bg);border-color:var(--lada-orange);color:var(--lada-orange);}
 
   /* Фото */
   .hero-photo{
     flex:0 0 340px;height:340px;border-radius:50%;
     position:relative;padding:8px;
-    background:linear-gradient(135deg,var(--lada-orange),#333);
-    box-shadow:0 0 50px rgba(237, 107, 33, 0.2);
-  }.hero-photo img{
+    background:linear-gradient(135deg,var(--lada-orange),#ffb380);
+    box-shadow:0 20px 40px rgba(0,0,0,0.1);
+  }
+  .hero-photo img{
     width:100%;height:100%;object-fit:cover;border-radius:50%;
-    border:6px solid var(--bg);
+    border:6px solid #fff;
   }
   @media(max-width:760px){.hero-photo{flex:1 1 100%;height:280px;width:280px;margin:0 auto}}
 
   /* Секции */
   section{padding:5rem 5vw;max-width:1200px;margin:0 auto}
-  .sec-title{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:.5rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;}
+  .sec-title{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:.5rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--text);}
   .sec-sub{color:var(--muted);margin-bottom:3rem;font-size:1.05rem;}
 
-  /* Обо мне */
-  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:start}
+  /* Обо мне */.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:start}
   @media(max-width:760px){.about-grid{grid-template-columns:1fr}}
   .about-text p{color:var(--muted);margin-bottom:1.2rem;font-size:1.05rem;}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  .stat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.5rem;position:relative;overflow:hidden;}
+  .stat{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.5rem;position:relative;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,0.03);}
   .stat::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--lada-orange); }
-  .stat b{display:block;font-size:2rem;color:#fff;margin-bottom:.2rem;line-height:1;}
+  .stat b{display:block;font-size:2rem;color:var(--text);margin-bottom:.2rem;line-height:1;}
   .stat span{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:1px;}
 
   /* Услуги */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
   .card{
-    background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;
+    background:var(--white);border:1px solid var(--border);border-radius:8px;
     padding:2.5rem 2rem;transition:all .3s;position:relative;
+    box-shadow:0 5px 15px rgba(0,0,0,0.03);
   }
-  .card:hover{transform:translateY(-8px);border-color:var(--lada-orange);background:var(--card);box-shadow:0 10px 30px rgba(237, 107, 33, 0.15);}
+  .card:hover{transform:translateY(-5px);border-color:var(--lada-orange);box-shadow:0 15px 30px rgba(0,0,0,0.08);}
   .card .icon{font-size:2rem;margin-bottom:1.5rem;}
-  .card h3{margin-bottom:.8rem;font-size:1.25rem;font-weight:700;}
+  .card h3{margin-bottom:.8rem;font-size:1.25rem;font-weight:700;color:var(--text);}
   .card p{color:var(--muted);font-size:.95rem}
 
   /* Автомобили */
   .portfolio{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
   .work{
     border-radius:8px;overflow:hidden;border:1px solid var(--border);
-    background:var(--bg-soft);transition:all .3s;position:relative;
+    background:var(--white);transition:all .3s;position:relative;
+    box-shadow:0 5px 15px rgba(0,0,0,0.03);
   }
-  .work:hover{border-color:var(--lada-orange);transform:translateY(-5px);}
-  .work-img{height:200px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--border);}
+  .work:hover{border-color:var(--lada-orange);transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,0.08);}
+  .work-img{height:200px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--border);}
   .work-info{padding:1.5rem}
-  .work-info h3{font-size:1.2rem;margin-bottom:.4rem;font-weight:700;}
+  .work-info h3{font-size:1.2rem;margin-bottom:.4rem;font-weight:700;color:var(--text);}
   .work-info p{color:var(--muted);font-size:.9rem}
 
   /* Контакты + форма */
@@ -142,33 +132,35 @@
   .contact-list{display:flex;flex-direction:column;gap:1rem}
   .contact-item{
     display:flex;align-items:center;gap:1.2rem;
-    background:var(--bg-soft);border:1px solid var(--border);
+    background:var(--white);border:1px solid var(--border);
     border-radius:8px;padding:1.2rem 1.5rem;transition:all .3s;
+    box-shadow:0 2px 10px rgba(0,0,0,0.02);
   }
-  .contact-item:hover{border-color:var(--lada-orange);transform:translateX(5px);background:var(--card);}
+  .contact-item:hover{border-color:var(--lada-orange);transform:translateX(5px);box-shadow:0 5px 15px rgba(0,0,0,0.05);}
   .contact-item .ico{font-size:1.5rem;}
   .contact-item small{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:.2rem;}
-  .contact-item b{font-weight:600;font-size:1.05rem;}
+  .contact-item b{font-weight:700;font-size:1.05rem;color:var(--text);}
 
   form{display:flex;flex-direction:column;gap:1rem}
   input,textarea{
     width:100%;padding:1.2rem;border-radius:4px;
-    background:var(--bg-soft);border:1px solid var(--border);
+    background:var(--white);border:1px solid var(--border);
     color:var(--text);font-family:inherit;font-size:1rem;
-    outline:none;transition:border-color .3s;
+    outline:none;transition:border-color .3s;box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
   }
-  input:focus,textarea:focus{border-color:var(--lada-orange);background:var(--card);}
+  input:focus,textarea:focus{border-color:var(--lada-orange);}
   textarea{resize:vertical;min-height:140px}
   form button{
     padding:1.2rem;border:none;border-radius:4px;cursor:pointer;
     background:var(--lada-orange);color:#fff;font-weight:800;font-size:1rem;
     text-transform:uppercase;letter-spacing:1px;transition:all .3s;
-  }form button:hover{background:transparent;color:var(--lada-orange);border:1px solid var(--lada-orange);box-shadow:0 0 20px rgba(237, 107, 33, 0.3);}
-  .form-msg{font-size:.9rem;color:var(--lada-orange);display:none;text-align:center;font-weight:600;}
+    box-shadow:0 4px 15px rgba(237, 107, 33, 0.3);
+  }
+  form button:hover{background:var(--lada-orange-hover);transform:translateY(-2px);}
+  .form-msg{font-size:.95rem;color:#28a745;display:none;text-align:center;font-weight:600;}
 
   footer{
-    text-align:center;padding:3rem 5vw;color:var(--muted);
-    font-size:.85rem;border-top:1px solid var(--border);background:var(--bg-soft);
+    text-align:center;padding:3rem 5vw;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);background:var(--white);
   }
 
   /* Анимация появления */
@@ -178,23 +170,18 @@
 </head>
 <body>
 
-<div class="bg-grid"></div>
-<div class="blob blob1"></div>
-<div class="blob blob2"></div>
-
 <nav>
   <div class="logo">
-    <!-- Логотип в оранжевом стиле -->
-    <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="ladaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ED6B21" />
-          <stop offset="100%" stop-color="#ff7f3f" />
-        </linearGradient>
-      </defs>
-      <path d="M20 20 L50 80 L80 20" stroke="url(#ladaGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <!-- Фирменный значок LADA (Ладья) в оранжевом круге -->
+    <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="48" fill="#ED6B21"/>
+      <path d="M50 15 C 50 15, 65 40, 85 40 C 75 55, 60 60, 50 85 C 40 60, 25 55, 15 40 C 35 40, 50 15, 50 15 Z" fill="#ffffff" opacity="0.9"/>
+      <path d="M50 30 C 50 30, 55 45, 70 45 C 65 55, 58 58, 50 75 C 42 58, 35 55, 30 45 C 45 45, 50 30, 50 30 Z" fill="#ED6B21"/>
     </svg>
-    <span>Каримов <span class="grad-text">Амир</span></span>
+    <div class="logo-text">
+      <span>Каримов Амир</span>
+      <small>Официальный дилер</small>
+    </div>
   </div>
   <div class="nav-links">
     <a href="#about">Обо мне</a>
@@ -262,7 +249,8 @@
   <h2 class="sec-title">Автомобили в наличии</h2>
   <p class="sec-sub">Популярные модели, которые я могу предложить.</p>
   <div class="portfolio">
-    <div class="work"><div class="work-img">Фото LADA Granta</div>
+    <div class="work">
+      <div class="work-img">Фото LADA Granta</div>
       <div class="work-info"><h3>LADA Granta</h3><p>Доступный и надежный седан.</p></div>
     </div>
     <div class="work">
@@ -270,8 +258,7 @@
       <div class="work-info"><h3>LADA Vesta</h3><p>Современный дизайн и комфорт.</p></div>
     </div>
     <div class="work">
-      <div class="work-img">Фото LADA Niva</div>
-      <div class="work-info"><h3>LADA Niva</h3><p>Легендарный внедорожник.</p></div>
+      <div class="work-img">Фото LADA Niva</div><div class="work-info"><h3>LADA Niva</h3><p>Легендарный внедорожник.</p></div>
     </div>
   </div>
 </section>
