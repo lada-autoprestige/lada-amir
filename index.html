@@ -19,6 +19,7 @@
         --lada-orange: #ED6B21; 
         --lada-orange-hover: #d65a15;
         --border: #e0e0e0;
+        --glass-bg: rgba(255, 255, 255, 0.7);
       }
       *{margin:0;padding:0;box-sizing:border-box}
       html{scroll-behavior:smooth}
@@ -56,15 +57,16 @@
 
       a{color:inherit;text-decoration:none}
 
-      /* Навигация */
+      /* Навигация (Эффект Стекла) */
       nav{
         position:fixed;top:0;left:0;right:0;z-index:50;
         display:flex;justify-content:space-between;align-items:center;
         padding:1rem 5vw;
-        background:rgba(255,255,255,.95);
-        backdrop-filter:blur(10px);
-        border-bottom:1px solid var(--border);
-        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        background:var(--glass-bg);
+        backdrop-filter:blur(12px);
+        -webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid rgba(255,255,255,0.5);
+        box-shadow: 0 4px 30px rgba(0,0,0,0.05);
       }
       .logo{font-weight:800;font-size:1.15rem;letter-spacing:.5px;display:flex;align-items:center;gap:12px;}
       .logo-img { height: 45px; width: auto; object-fit: contain; }
@@ -72,9 +74,26 @@
       .logo-text span { font-size: 1rem; font-weight: 700; color: var(--text); }
       .logo-text small { font-size: 0.75rem; color: var(--lada-orange); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
       
-      .nav-links{display:flex;gap:1.5rem;font-size:.95rem}
+      /* Статус онлайн */
+      .online-status {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 0.75rem; color: #28a745; font-weight: 600; margin-top: 4px;
+      }
+      .online-dot {
+        width: 8px; height: 8px; background-color: #28a745; border-radius: 50%;
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+        animation: pulseGreen 2s infinite;
+      }
+      @keyframes pulseGreen {
+        0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+        70% { box-shadow: 0 0 0 6px rgba(40, 167, 69, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+      }
+
+      .nav-links{display:flex;gap:1.5rem;font-size:.95rem; align-items: center;}
       .nav-links a{color:var(--muted);transition:color .2s;font-weight:600}
       .nav-links a:hover{color:var(--lada-orange)}
+      
       @media(max-width:768px){.nav-links{display:none}}
 
       /* Hero */
@@ -82,8 +101,7 @@
         min-height:100vh;display:flex;align-items:center;
         padding:8rem 5vw 4rem;gap:4rem;flex-wrap:wrap;
         position: relative;
-      }
-      .hero-text{flex:1;min-width:280px}
+      }.hero-text{flex:1;min-width:280px}
       .badge{
         display:inline-block;padding:.4rem 1rem;border-radius:4px;
         font-size:.8rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;
@@ -95,8 +113,9 @@
       .hero p{color:var(--muted);font-size:1.15rem;max-width:520px;margin-bottom:2.5rem}
       
       .btns{display:flex;gap:1rem;flex-wrap:wrap}
-      .btn{padding:.9rem 2rem;border-radius:4px;font-weight:800;font-size:.95rem;text-transform:uppercase;letter-spacing:1px;
-        transition:all .3s;cursor:pointer;
+      .btn{
+        padding:.9rem 2rem;border-radius:4px;font-weight:800;font-size:.95rem;text-transform:uppercase;letter-spacing:1px;
+        transition:all .3s;cursor:pointer; text-align: center;
       }
       
       /* ПУЛЬСИРУЮЩАЯ КНОПКА */
@@ -133,6 +152,29 @@
       }
       @media(max-width:760px){.hero-photo{flex:1 1 100%;height:280px;width:280px;margin:0 auto}}
 
+      /* БЕГУЩАЯ СТРОКА (MARQUEE) */
+      .marquee-wrap {
+        background: var(--text);
+        color: #fff;
+        padding: 1rem 0;
+        overflow: hidden;
+        white-space: nowrap;
+        position: relative;
+      }
+      .marquee {
+        display: inline-block;
+        animation: marquee 20s linear infinite;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .marquee span { margin: 0 2rem; color: var(--lada-orange); }
+      @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+
       /* Секции */
       section{padding:5rem 5vw;max-width:1200px;margin:0 auto}
       .sec-title{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:.5rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--text);}
@@ -143,8 +185,7 @@
       @media(max-width:760px){.about-grid{grid-template-columns:1fr}}
       .about-text p{color:var(--muted);margin-bottom:1.2rem;font-size:1.05rem;}
       .stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-      .stat{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.5rem;position:relative;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,0.03);}
-      .stat::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--lada-orange); }
+      .stat{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.5rem;position:relative;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,0.03);}.stat::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--lada-orange); }
       .stat b{display:block;font-size:2rem;color:var(--text);margin-bottom:.2rem;line-height:1;}
       .stat span{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:1px;}
 
@@ -167,7 +208,9 @@
         border-radius:8px;overflow:hidden;border:1px solid var(--border);
         background:var(--white);transition:all .3s;position:relative;
         box-shadow:0 5px 15px rgba(0,0,0,0.03);
-      }.work:hover{border-color:var(--lada-orange);transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,0.08);}
+        cursor: pointer;
+      }
+      .work:hover{border-color:var(--lada-orange);transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,0.08);}
       
       .work-img{
         height:220px; 
@@ -190,7 +233,29 @@
 
       .work-info{padding:1.5rem}
       .work-info h3{font-size:1.2rem;margin-bottom:.4rem;font-weight:700;color:var(--text);}
-      .work-info p{color:var(--muted);font-size:.9rem}
+      .work-info p{color:var(--muted);font-size:.9rem; margin-bottom: 1rem;}
+      .btn-price {
+        display: inline-block; padding: 0.5rem 1rem; background: var(--bg); color: var(--lada-orange);
+        font-weight: 700; font-size: 0.85rem; border-radius: 4px; text-transform: uppercase; transition: 0.3s;
+      }
+      .work:hover .btn-price { background: var(--lada-orange); color: #fff; }
+
+      /* КАЛЬКУЛЯТОР КРЕДИТА */
+      .calc-section { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 2.5rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+      .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+      @media(max-width:760px){ .calc-grid { grid-template-columns: 1fr; } }
+      .calc-controls { display: flex; flex-direction: column; gap: 1.5rem; }
+      .calc-group label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.5rem; font-size: 0.95rem;}
+      .calc-group span { color: var(--lada-orange); }
+      input[type=range] {
+        -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; background: #ddd; outline: none;
+      }
+      input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--lada-orange); cursor: pointer; box-shadow: 0 0 10px rgba(237,107,33,0.5);
+      }
+      .calc-result { background: var(--bg); padding: 2rem; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+      .calc-result p { color: var(--muted); font-size: 1rem; margin-bottom: 0.5rem; }
+      .calc-result h3 { font-size: 2.5rem; color: var(--text); font-weight: 900; margin-bottom: 1rem; }.calc-result small { color: var(--muted); display: block; line-height: 1.4; }
 
       /* Контакты + форма */
       .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
@@ -218,7 +283,7 @@
         outline:none;transition:border-color .3s;box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
       }
       input:focus,textarea:focus{border-color:var(--lada-orange); box-shadow: 0 0 10px rgba(237, 107, 33, 0.2);}
-      textarea{resize:vertical;min-height:140px}
+      textarea{resize:vertical;min-height:120px}
       form button{
         padding:1.2rem;border:none;border-radius:4px;cursor:pointer;
         background:var(--lada-orange);color:#fff;font-weight:800;font-size:1rem;
@@ -245,12 +310,14 @@
     <div class="logo-text">
       <span>Каримов Амир</span>
       <small>ГК АВТОПРЕСТИЖ · Сургут</small>
+      <div class="online-status"><div class="online-dot"></div> На связи</div>
     </div>
   </div>
   <div class="nav-links">
     <a href="#about">Обо мне</a>
     <a href="#services">Услуги</a>
     <a href="#portfolio">Автомобили</a>
+    <a href="#credit">Кредит</a>
     <a href="#contacts">Контакты</a>
   </div>
 </nav>
@@ -260,14 +327,22 @@
     <span class="badge">Официальный дилер LADA в Сургуте</span>
     <h1>Помогу купить <br><span class="grad">новую LADA</span> в Сургуте</h1>
     <p>Продажа новых автомобилей LADA в ГК АВТОПРЕСТИЖ. Подберу комплектацию, помогу с оформлением в кредит или по программе Trade-in с максимальной выгодой для вас.</p>
-    <div class="btns"><a href="#contacts" class="btn btn-primary">Связаться со мной</a>
-      <a href="#services" class="btn btn-ghost">Мои услуги</a>
+    <div class="btns">
+      <a href="#contacts" class="btn btn-primary">Связаться со мной</a>
+      <a href="#portfolio" class="btn btn-ghost">Смотреть авто</a>
     </div>
   </div>
   <div class="hero-photo">
     <img src="photo.jpg" alt="Каримов Амир">
   </div>
 </header>
+
+<!-- БЕГУЩАЯ СТРОКА -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>★ Официальный дилер</span> Гарантия от производителя <span>★</span> Автокредит от 0.01% <span>★</span> Выгодный Trade-in <span>★</span> Автомобили в наличии <span>★</span> Официальный дилер <span>★</span> Гарантия от производителя <span>★</span> Автокредит от 0.01% <span>★</span> Выгодный Trade-in <span>★</span> Автомобили вналичии <span>★</span>
+  </div>
+</div>
 
 <section id="about" class="reveal">
   <h2 class="sec-title">Обо мне</h2>
@@ -310,59 +385,122 @@
 
 <section id="portfolio" class="reveal">
   <h2 class="sec-title">Автомобили в наличии</h2>
-  <p class="sec-sub">Все актуальные модели LADA в ГК АВТОПРЕСТИЖ. Уточните наличие прямо у меня.</p>
+  <p class="sec-sub">Все актуальные модели LADA в ГК АВТОПРЕСТИЖ. Нажмите на любую модель, чтобы узнать цену.</p>
   
   <div class="portfolio">
     
     <!-- 1. Гранта -->
-    <div class="work">
+    <div class="work" onclick="selectCar('LADA Granta')">
       <div class="work-img"><img src="granta.jpg" alt="LADA Granta в Сургуте"></div>
-      <div class="work-info"><h3>LADA Granta</h3><p>Доступный и надежный седан.</p></div>
+      <div class="work-info">
+        <h3>LADA Granta</h3>
+        <p>Доступный и надежный седан.</p>
+        <span class="btn-price">Узнать цену</span>
+      </div>
     </div>
 
     <!-- 2. Веста -->
-    <div class="work">
+    <div class="work" onclick="selectCar('LADA Vesta')">
       <div class="work-img">Фото LADA Vesta</div>
-      <div class="work-info"><h3>LADA Vesta</h3><p>Современный дизайн и комфорт.</p></div>
+      <div class="work-info">
+        <h3>LADA Vesta</h3>
+        <p>Современный дизайн и комфорт.</p>
+        <span class="btn-price">Узнать цену</span>
+      </div>
     </div>
 
     <!-- 3. Нива Легенд -->
-    <div class="work">
+    <div class="work" onclick="selectCar('LADA Niva Legend')">
       <div class="work-img"><img src="niva-legend.jpg" alt="LADA Niva Legend в Сургуте"></div>
-      <div class="work-info"><h3>LADA Niva Legend</h3><p>Легендарный внедорожник.</p></div>
+      <div class="work-info">
+        <h3>LADA Niva Legend</h3>
+        <p>Легендарный внедорожник.</p>
+        <span class="btn-price">Узнать цену</span>
+      </div>
     </div>
 
     <!-- 4. Нива Тревел -->
-    <div class="work">
+    <div class="work" onclick="selectCar('LADA Niva Travel')">
       <div class="work-img"><img src="niva-travel.jpg" alt="LADA Niva Travel в Сургуте"></div>
-      <div class="work-info"><h3>LADA Niva Travel</h3><p>Комфорт и проходимость в одном авто.</p></div>
+      <div class="work-info">
+        <h3>LADA Niva Travel</h3>
+        <p>Комфорт и проходимость в одном авто.</p>
+        <span class="btn-price">Узнать цену</span>
+      </div>
     </div>
 
     <!-- 5. Азимут -->
-    <div class="work">
+    <div class="work" onclick="selectCar('LADA Azimut')">
       <div class="work-img">Фото LADA Azimut</div>
-      <div class="work-info"><h3>LADA Azimut</h3><p>Стильный и практичный кроссовер.</p></div>
+      <div class="work-info">
+        <h3>LADA Azimut</h3>
+        <p>Стильный и практичный кроссовер.</p>
+        <span class="btn-price">Узнать цену</span>
+      </div>
     </div>
 
     <!-- 6. Ларгус -->
-    <div class="work">
+    <div class="work" onclick="selectCar('LADA Largus')">
       <div class="work-img">Фото LADA Largus</div>
-      <div class="work-info"><h3>LADA Largus</h3><p>Идеальный семейный автомобиль.</p></div>
+      <div class="work-info">
+        <h3>LADA Largus</h3>
+        <p>Идеальный семейный автомобиль.</p>
+        <span class="btn-price">Узнать цену</span></div>
     </div>
 
     <!-- 7. Искра -->
-    <div class="work">
+    <div class="work" onclick="selectCar('LADA Iskra')">
       <div class="work-img"><img src="iskra.jpg" alt="LADA Iskra в Сургуте"></div>
-      <div class="work-info"><h3>LADA Iskra</h3><p>Новинка с ярким характером.</p></div>
+      <div class="work-info">
+        <h3>LADA Iskra</h3>
+        <p>Новинка с ярким характером.</p>
+        <span class="btn-price">Узнать цену</span>
+      </div>
     </div>
 
     <!-- 8. Аура -->
-    <div class="work">
+    <div class="work" onclick="selectCar('LADA Aura')">
       <div class="work-img"><img src="aura.jpg" alt="LADA Aura в Сургуте"></div>
-      <div class="work-info"><h3>LADA Aura</h3><p>Бизнес-класс от LADA.</p></div>
+      <div class="work-info">
+        <h3>LADA Aura</h3>
+        <p>Бизнес-класс от LADA.</p>
+        <span class="btn-price">Узнать цену</span>
+      </div>
     </div>
 
-  </div></section>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР КРЕДИТА -->
+<section id="credit" class="reveal">
+  <h2 class="sec-title">Калькулятор автокредита</h2>
+  <p class="sec-sub">Рассчитайте примерный ежемесячный платеж. Точную ставку подберем индивидуально.</p>
+  
+  <div class="calc-section">
+    <div class="calc-grid">
+      <div class="calc-controls">
+        <div class="calc-group">
+          <label>Стоимость автомобиля <span id="priceVal">1 200 000 ₽</span></label>
+          <input type="range" id="carPrice" min="500000" max="3000000" step="50000" value="1200000">
+        </div>
+        <div class="calc-group">
+          <label>Первоначальный взнос <span id="downVal">240 000 ₽</span></label>
+          <input type="range" id="downPayment" min="0" max="1500000" step="10000" value="240000">
+        </div>
+        <div class="calc-group">
+          <label>Срок кредита <span id="termVal">5 лет</span></label>
+          <input type="range" id="loanTerm" min="1" max="7" step="1" value="5">
+        </div>
+      </div>
+      
+      <div class="calc-result">
+        <p>Примерный ежемесячный платеж</p>
+        <h3 id="monthlyPayment">0 ₽</h3>
+        <small>* Расчет является предварительным. Итоговая ставка зависит от банка и вашей кредитной истории.</small>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="contacts" class="reveal">
   <h2 class="sec-title">Контакты</h2>
@@ -395,8 +533,8 @@
     <!-- ФОРМА С ПОДКЛЮЧЕННЫМ FORMSPREE -->
     <form id="contactForm" action="https://formspree.io/f/xeagwgly" method="POST">
       <input type="text" name="name" placeholder="Ваше имя" required>
-      <input type="email" name="email" placeholder="Ваш Email или телефон" required>
-      <textarea name="message" placeholder="Какой автомобиль вас интересует?" required></textarea>
+      <input type="tel" name="email" placeholder="Ваш номер телефона" required>
+      <textarea id="messageField" name="message" placeholder="Какой автомобиль вас интересует? (необязательно)"></textarea>
       <button type="submit">Отправить заявку</button>
       <p class="form-msg" id="formMsg">✅ Спасибо! Я свяжусь с вами в ближайшее время.</p>
     </form>
@@ -412,8 +550,7 @@
   // Плавное появление блоков
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
-  },{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  },{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   // 3D-ЭФФЕКТ ДЛЯ КАРТОЧЕК АВТОМОБИЛЕЙ
   const cards = document.querySelectorAll('.work');
@@ -432,6 +569,70 @@
       card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale(1)`;
     });
   });
+
+  // ФУНКЦИЯ "УЗНАТЬ ЦЕНУ" (Клик по машине)
+  function selectCar(carName) {
+    // Прокручиваем к форме
+    document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+    
+    // Подставляем название машины в поле сообщения
+    const messageField = document.getElementById('messageField');
+    messageField.value = `Здравствуйте! Меня интересует ${carName}. Подскажите цену и наличие.`;
+    
+    // Делаем фокус на поле с именем (чтобы клиент начал вводить данные)
+    setTimeout(() => {
+      document.querySelector('input[name="name"]').focus();
+    }, 800);
+  }
+
+  // КАЛЬКУЛЯТОР КРЕДИТА
+  const carPriceInput = document.getElementById('carPrice');
+  const downPaymentInput = document.getElementById('downPayment');
+  const loanTermInput = document.getElementById('loanTerm');
+  
+  const priceVal = document.getElementById('priceVal');
+  const downVal = document.getElementById('downVal');
+  const termVal = document.getElementById('termVal');
+  const monthlyPayment = document.getElementById('monthlyPayment');
+
+  function calculateCredit() {
+    const price = parseInt(carPriceInput.value);
+    let down = parseInt(downPaymentInput.value);
+    const termYears = parseInt(loanTermInput.value);
+    
+    // Не даем взносу быть больше стоимости
+    if(down > price) {
+      down = price;
+      downPaymentInput.value = price;
+    }
+
+    // Обновляем текстовые значения
+    priceVal.textContent = price.toLocaleString('ru-RU') + ' ₽';
+    downVal.textContent = down.toLocaleString('ru-RU') + ' ₽';
+    termVal.textContent = termYears + ' ' + (termYears === 1 ? 'год' : (termYears < 5 ? 'года' : 'лет'));
+
+    const loanAmount = price - down;
+    const months = termYears * 12;
+    // Примерная ставка 15% годовых для расчета
+    const annualRate = 0.15; 
+    const monthlyRate = annualRate / 12;
+    
+    // Формула аннуитетного платежа
+    let monthly = 0;
+    if (loanAmount > 0) {
+      monthly = loanAmount * (monthlyRate + (monthlyRate / (Math.pow(1 + monthlyRate, months) - 1)));
+    }
+
+    monthlyPayment.textContent = Math.round(monthly).toLocaleString('ru-RU') + ' ₽';
+  }
+
+  // Слушаем изменения ползунков
+  carPriceInput.addEventListener('input', calculateCredit);
+  downPaymentInput.addEventListener('input', calculateCredit);
+  loanTermInput.addEventListener('input', calculateCredit);
+
+  // Первый расчет при загрузке
+  calculateCredit();
 </script>
 </body>
 </html>
