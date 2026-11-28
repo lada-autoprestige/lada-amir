@@ -8,7 +8,8 @@
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Каримов Амир — менеджер по продажам LADA</title>
+    <title>Купить LADA в Сургуте — Каримов Амир | ГК АВТОПРЕСТИЖ</title>
+    <meta name="description" content="Менеджер по продажам новых автомобилей LADA в Сургуте. ГК АВТОПРЕСТИЖ. Помогу с покупкой, автокредитом и Trade-in. Звоните: +7 922 409-44-88">
     <style>
       :root{
         --bg: #f4f6f9;          
@@ -94,13 +95,13 @@
       .hero p{color:var(--muted);font-size:1.15rem;max-width:520px;margin-bottom:2.5rem}
       
       .btns{display:flex;gap:1rem;flex-wrap:wrap}
-      .btn{
-        padding:.9rem 2rem;border-radius:4px;font-weight:800;font-size:.95rem;text-transform:uppercase;letter-spacing:1px;
+      .btn{padding:.9rem 2rem;border-radius:4px;font-weight:800;font-size:.95rem;text-transform:uppercase;letter-spacing:1px;
         transition:all .3s;cursor:pointer;
       }
       
       /* ПУЛЬСИРУЮЩАЯ КНОПКА */
-      .btn-primary{background:var(--lada-orange);color:#fff;border:2px solid var(--lada-orange); 
+      .btn-primary{
+        background:var(--lada-orange);color:#fff;border:2px solid var(--lada-orange); 
         box-shadow: 0 4px 15px rgba(237, 107, 33, 0.3);
         animation: pulseBtn 2s infinite;
       }
@@ -166,14 +167,14 @@
         border-radius:8px;overflow:hidden;border:1px solid var(--border);
         background:var(--white);transition:all .3s;position:relative;
         box-shadow:0 5px 15px rgba(0,0,0,0.03);
-      }
-      .work:hover{border-color:var(--lada-orange);transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,0.08);}
+      }.work:hover{border-color:var(--lada-orange);transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,0.08);}
       
       .work-img{
         height:220px; 
         background:#eef1f5; 
         display:flex;align-items:center;justify-content:center;
-        color:var(--muted);font-size:.9rem;font-weight: 600;border-bottom:1px solid var(--border);
+        color:var(--muted);font-size:.9rem;font-weight: 600;
+        border-bottom:1px solid var(--border);
         overflow: hidden;
         position: relative;
       }
@@ -243,7 +244,7 @@
     <img src="lada-bg.png" alt="Логотип LADA" class="logo-img">
     <div class="logo-text">
       <span>Каримов Амир</span>
-      <small>Официальный дилер</small>
+      <small>ГК АВТОПРЕСТИЖ · Сургут</small>
     </div>
   </div>
   <div class="nav-links">
@@ -256,11 +257,10 @@
 
 <header class="hero">
   <div class="hero-text">
-    <span class="badge">Официальный дилер LADA</span>
-    <h1>Помогу купить <br><span class="grad">новую LADA</span></h1>
-    <p>Продажа новых автомобилей LADA. Подберу комплектацию, помогу с оформлением в кредит или по программе Trade-in с максимальной выгодой для вас.</p>
-    <div class="btns">
-      <a href="#contacts" class="btn btn-primary">Связаться со мной</a>
+    <span class="badge">Официальный дилер LADA в Сургуте</span>
+    <h1>Помогу купить <br><span class="grad">новую LADA</span> в Сургуте</h1>
+    <p>Продажа новых автомобилей LADA в ГК АВТОПРЕСТИЖ. Подберу комплектацию, помогу с оформлением в кредит или по программе Trade-in с максимальной выгодой для вас.</p>
+    <div class="btns"><a href="#contacts" class="btn btn-primary">Связаться со мной</a>
       <a href="#services" class="btn btn-ghost">Мои услуги</a>
     </div>
   </div>
@@ -272,15 +272,16 @@
 <section id="about" class="reveal">
   <h2 class="sec-title">Обо мне</h2>
   <p class="sec-sub">Немного о том, как я работаю.</p>
-  <div class="about-grid"><div class="about-text">
-      <p>Меня зовут Амир, я менеджер по продажам новых автомобилей LADA. Моя главная задача — сделать процесс покупки автомобиля простым, прозрачным и комфортным для вас.</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Меня зовут Амир, я менеджер по продажам новых автомобилей LADA в ГК АВТОПРЕСТИЖ (город Сургут). Моя главная задача — сделать процесс покупки автомобиля простым, прозрачным и комфортным для вас.</p>
       <p>Я помогу вам выбрать идеальную модель и комплектацию под ваш бюджет, подробно расскажу обо всех условиях кредитования и трейд-ин. Никакого навязывания — только честный подход и поиск лучшего решения.</p>
     </div>
     <div class="stats">
       <div class="stat"><b>100%</b><span>честный подход</span></div>
       <div class="stat"><b>24/7</b><span>на связи</span></div>
       <div class="stat"><b>0₽</b><span>за консультацию</span></div>
-      <div class="stat"><b>LADA</b><span>официально</span></div>
+      <div class="stat"><b>LADA</b><span>в Сургуте</span></div>
     </div>
   </div>
 </section>
@@ -292,7 +293,7 @@
     <div class="card">
       <div class="icon">🚗</div>
       <h3>Продажа новых LADA</h3>
-      <p>Помогу подобрать модель и комплектацию, забронировать автомобиль и оформить покупку.</p>
+      <p>Помогу подобрать модель и комплектацию, забронировать автомобиль и оформить покупку в Сургуте.</p>
     </div>
     <div class="card">
       <div class="icon">💰</div>
@@ -309,13 +310,13 @@
 
 <section id="portfolio" class="reveal">
   <h2 class="sec-title">Автомобили в наличии</h2>
-  <p class="sec-sub">Все актуальные модели LADA. Уточните наличие прямо у меня.</p>
+  <p class="sec-sub">Все актуальные модели LADA в ГК АВТОПРЕСТИЖ. Уточните наличие прямо у меня.</p>
   
   <div class="portfolio">
     
     <!-- 1. Гранта -->
     <div class="work">
-      <div class="work-img"><img src="granta.jpg" alt="LADA Granta"></div>
+      <div class="work-img"><img src="granta.jpg" alt="LADA Granta в Сургуте"></div>
       <div class="work-info"><h3>LADA Granta</h3><p>Доступный и надежный седан.</p></div>
     </div>
 
@@ -327,13 +328,13 @@
 
     <!-- 3. Нива Легенд -->
     <div class="work">
-      <div class="work-img"><img src="niva-legend.jpg" alt="LADA Niva Legend"></div>
+      <div class="work-img"><img src="niva-legend.jpg" alt="LADA Niva Legend в Сургуте"></div>
       <div class="work-info"><h3>LADA Niva Legend</h3><p>Легендарный внедорожник.</p></div>
     </div>
 
     <!-- 4. Нива Тревел -->
     <div class="work">
-      <div class="work-img"><img src="niva-travel.jpg" alt="LADA Niva Travel"></div>
+      <div class="work-img"><img src="niva-travel.jpg" alt="LADA Niva Travel в Сургуте"></div>
       <div class="work-info"><h3>LADA Niva Travel</h3><p>Комфорт и проходимость в одном авто.</p></div>
     </div>
 
@@ -351,18 +352,17 @@
 
     <!-- 7. Искра -->
     <div class="work">
-      <div class="work-img"><img src="iskra.jpg" alt="LADA Iskra"></div>
+      <div class="work-img"><img src="iskra.jpg" alt="LADA Iskra в Сургуте"></div>
       <div class="work-info"><h3>LADA Iskra</h3><p>Новинка с ярким характером.</p></div>
     </div>
 
     <!-- 8. Аура -->
     <div class="work">
-      <div class="work-img"><img src="aura.jpg" alt="LADA Aura"></div>
+      <div class="work-img"><img src="aura.jpg" alt="LADA Aura в Сургуте"></div>
       <div class="work-info"><h3>LADA Aura</h3><p>Бизнес-класс от LADA.</p></div>
     </div>
 
-  </div>
-</section>
+  </div></section>
 
 <section id="contacts" class="reveal">
   <h2 class="sec-title">Контакты</h2>
@@ -376,7 +376,8 @@
       </a>
 
       <a class="contact-item" href="https://t.me/amirkarimov97" target="_blank">
-        <span class="ico">✈️</span><div><small>Telegram</small><b>@amirkarimov97</b></div>
+        <span class="ico">✈️</span>
+        <div><small>Telegram</small><b>@amirkarimov97</b></div>
       </a>
 
       <a class="contact-item" href="https://wa.me/79224094488" target="_blank">
@@ -391,17 +392,18 @@
 
     </div>
 
-    <https://formspree.io/f/xeagwgly>
-    <form id="contactForm" action="https://formspree.io/f/https://formspree.io/f/xeagwgly" method="POST">
+    <!-- ФОРМА С ПОДКЛЮЧЕННЫМ FORMSPREE -->
+    <form id="contactForm" action="https://formspree.io/f/xeagwgly" method="POST">
       <input type="text" name="name" placeholder="Ваше имя" required>
       <input type="email" name="email" placeholder="Ваш Email или телефон" required>
       <textarea name="message" placeholder="Какой автомобиль вас интересует?" required></textarea>
       <button type="submit">Отправить заявку</button>
+      <p class="form-msg" id="formMsg">✅ Спасибо! Я свяжусь с вами в ближайшее время.</p>
     </form>
   </div>
 </section>
 
-<footer>© <span id="year">2024</span> Каримов Амир · Менеджер по продажам LADA</footer>
+<footer>© <span id="year">2024</span> Каримов Амир · ГК АВТОПРЕСТИЖ · Сургут</footer>
 
 <script>
   // Год в футере
