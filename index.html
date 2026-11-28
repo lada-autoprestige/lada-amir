@@ -25,7 +25,7 @@
     position: relative;
   }
 
-  /* ФОН С ЛОГОТИПОМ (если загрузили картинку lada-bg.png) */
+  /* ФОН С ЛОГОТИПОМ */
   body::before {
     content: "";
     position: fixed;
@@ -93,7 +93,7 @@
   .btn-ghost{border:2px solid var(--border);color:var(--text); background: #fff;}
   .btn-ghost:hover{background:var(--bg);border-color:var(--lada-orange);color:var(--lada-orange);}
 
-  /* Фото */
+  /* Фото профиля */
   .hero-photo{
     flex:0 0 340px;height:340px;border-radius:50%;
     position:relative;padding:8px;
@@ -103,9 +103,8 @@
   .hero-photo img{
     width:100%;height:100%;object-fit:cover;border-radius:50%;
     border:6px solid #fff;
-  }@media(max-width:760px){.hero-photo{flex:1 1 100%;height:280px;width:280px;margin:0 auto}}
-
-  /* Секции */
+  }
+  @media(max-width:760px){.hero-photo{flex:1 1 100%;height:280px;width:280px;margin:0 auto}}/* Секции */
   section{padding:5rem 5vw;max-width:1200px;margin:0 auto}
   .sec-title{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:.5rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--text);}
   .sec-sub{color:var(--muted);margin-bottom:3rem;font-size:1.05rem;}
@@ -140,7 +139,27 @@
     box-shadow:0 5px 15px rgba(0,0,0,0.03);
   }
   .work:hover{border-color:var(--lada-orange);transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,0.08);}
-  .work-img{height:200px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--border);}
+  
+  /* Блок для фото машины */
+  .work-img{
+    height:220px; /* Увеличили высоту для красивых фото */
+    background:#eef1f5; 
+    display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:.9rem;font-weight: 600;
+    border-bottom:1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .work-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: transform 0.5s;
+  }
+  .work:hover .work-img img {
+    transform: scale(1.08); 
+  }
+
   .work-info{padding:1.5rem}
   .work-info h3{font-size:1.2rem;margin-bottom:.4rem;font-weight:700;color:var(--text);}
   .work-info p{color:var(--muted);font-size:.9rem}
@@ -166,12 +185,12 @@
     background:var(--white);border:1px solid var(--border);
     color:var(--text);font-family:inherit;font-size:1rem;
     outline:none;transition:border-color .3s;box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
-  }
-  input:focus,textarea:focus{border-color:var(--lada-orange);}
+  }input:focus,textarea:focus{border-color:var(--lada-orange);}
   textarea{resize:vertical;min-height:140px}
   form button{
     padding:1.2rem;border:none;border-radius:4px;cursor:pointer;
-    background:var(--lada-orange);color:#fff;font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:1px;transition:all .3s;
+    background:var(--lada-orange);color:#fff;font-weight:800;font-size:1rem;
+    text-transform:uppercase;letter-spacing:1px;transition:all .3s;
     box-shadow:0 4px 15px rgba(237, 107, 33, 0.3);
   }
   form button:hover{background:var(--lada-orange-hover);transform:translateY(-2px);}
@@ -260,47 +279,80 @@
 
 <section id="portfolio" class="reveal">
   <h2 class="sec-title">Автомобили в наличии</h2>
-  <p class="sec-sub">Популярные модели, которые я могу предложить.</p>
+  <p class="sec-sub">Все актуальные модели LADA. Уточните наличие прямо у меня.</p>
+  
   <div class="portfolio">
+    
+    <!-- 1. Гранта -->
     <div class="work">
-      <div class="work-img">Фото LADA Granta</div>
+      <div class="work-img"><img src="granta.jpg" alt="LADA Granta"></div>
       <div class="work-info"><h3>LADA Granta</h3><p>Доступный и надежный седан.</p></div>
-    </div>
+    </div><!-- 2. Веста (пока нет фото, оставили заглушку) -->
     <div class="work">
       <div class="work-img">Фото LADA Vesta</div>
       <div class="work-info"><h3>LADA Vesta</h3><p>Современный дизайн и комфорт.</p></div>
     </div>
+
+    <!-- 3. Нива Легенд -->
     <div class="work">
-      <div class="work-img">Фото LADA Niva</div>
-      <div class="work-info"><h3>LADA Niva</h3><p>Легендарный внедорожник.</p></div>
+      <div class="work-img"><img src="niva-legend.jpg" alt="LADA Niva Legend"></div>
+      <div class="work-info"><h3>LADA Niva Legend</h3><p>Легендарный внедорожник.</p></div>
     </div>
+
+    <!-- 4. Нива Тревел -->
+    <div class="work">
+      <div class="work-img"><img src="niva-travel.jpg" alt="LADA Niva Travel"></div>
+      <div class="work-info"><h3>LADA Niva Travel</h3><p>Комфорт и проходимость в одном авто.</p></div>
+    </div>
+
+    <!-- 5. Азимут (пока нет фото, оставили заглушку) -->
+    <div class="work">
+      <div class="work-img">Фото LADA Azimut</div>
+      <div class="work-info"><h3>LADA Azimut</h3><p>Стильный и практичный кроссовер.</p></div>
+    </div>
+
+    <!-- 6. Ларгус (пока нет фото, оставили заглушку) -->
+    <div class="work">
+      <div class="work-img">Фото LADA Largus</div>
+      <div class="work-info"><h3>LADA Largus</h3><p>Идеальный семейный автомобиль.</p></div>
+    </div>
+
+    <!-- 7. Искра -->
+    <div class="work">
+      <div class="work-img"><img src="iskra.jpg" alt="LADA Iskra"></div>
+      <div class="work-info"><h3>LADA Iskra</h3><p>Новинка с ярким характером.</p></div>
+    </div>
+
+    <!-- 8. Аура -->
+    <div class="work">
+      <div class="work-img"><img src="aura.jpg" alt="LADA Aura"></div>
+      <div class="work-info"><h3>LADA Aura</h3><p>Бизнес-класс от LADA.</p></div>
+    </div>
+
   </div>
-</section><section id="contacts" class="reveal">
+</section>
+
+<section id="contacts" class="reveal">
   <h2 class="sec-title">Контакты</h2>
   <p class="sec-sub">Звоните или пишите удобным способом — отвечу быстро.</p>
   <div class="contact-grid">
     <div class="contact-list">
       
-      <!-- Телефон -->
       <a class="contact-item" href="tel:+79224094488">
         <span class="ico">📞</span>
         <div><small>Телефон</small><b>+7 922 409-44-88</b></div>
       </a>
 
-      <!-- Telegram (обновлен ник) -->
       <a class="contact-item" href="https://t.me/amirkarimov97" target="_blank">
         <span class="ico">✈️</span>
         <div><small>Telegram</small><b>@amirkarimov97</b></div>
       </a>
 
-      <!-- WhatsApp -->
       <a class="contact-item" href="https://wa.me/79224094488" target="_blank">
         <span class="ico">💬</span>
         <div><small>WhatsApp</small><b>Написать в WhatsApp</b></div>
       </a>
 
-      <!-- MAX по номеру телефона -->
-      <!-- Кнопка открывает сайт MAX, номер виден рядом для копирования -->
       <a class="contact-item" href="https://max.ru" target="_blank" style="border-left: 4px solid #0077FF;">
         <span class="ico">🟦</span>
         <div><small style="color: #0077FF; font-weight: 700;">MAX</small><b>+7 922 409-44-88</b></div>
