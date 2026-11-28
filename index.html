@@ -530,10 +530,19 @@
 
     </div>
 
-    <!-- ФОРМА С ПОДКЛЮЧЕННЫМ FORMSPREE -->
+   <!-- ФОРМА С ПОДКЛЮЧЕННЫМ FORMSPREE (исправленная) -->
     <form id="contactForm" action="https://formspree.io/f/xeagwgly" method="POST">
       <input type="text" name="name" placeholder="Ваше имя" required>
-      <input type="tel" name="email" placeholder="Ваш номер телефона" required>
+      
+      <!-- Поле для телефона (главное) -->
+      <input type="tel" name="phone" placeholder="Ваш номер телефона" required>
+      
+      <!-- Поле для почты (необязательное, но нужно для Formspree) -->
+      <input type="email" name="email" placeholder="Email (необязательно)">
+      
+      <!-- Скрытое поле, чтобы Formspree знал, кому отвечать (вам) -->
+      <input type="hidden" name="_replyto" value="ВАША_ПОЧТА_ИЗ_FORMSPREE@example.com">
+      
       <textarea id="messageField" name="message" placeholder="Какой автомобиль вас интересует? (необязательно)"></textarea>
       <button type="submit">Отправить заявку</button>
       <p class="form-msg" id="formMsg">✅ Спасибо! Я свяжусь с вами в ближайшее время.</p>
